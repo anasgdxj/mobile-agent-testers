@@ -43,8 +43,7 @@ grep -qx ARTIFACT_PASSPHRASE <<<"$SECRET_NAMES" || {
   exit 1
 }
 if ! grep -qx CLAUDE_CODE_OAUTH_TOKEN <<<"$SECRET_NAMES" &&
-   ! grep -qx ANTHROPIC_API_KEY <<<"$SECRET_NAMES" &&
-   ! grep -qx LLM_API_KEY <<<"$SECRET_NAMES"; then
+   ! grep -qx ANTHROPIC_API_KEY <<<"$SECRET_NAMES"; then
   echo "Missing Claude or Anthropic-compatible model secret. Run: bash setup.sh"
   exit 1
 fi
