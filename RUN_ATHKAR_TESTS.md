@@ -6,10 +6,17 @@ This run tests the **published APK**. It does not need a token for the private a
 
 The repository must have its own encryption key and model access before the first agent run.
 
-From a terminal that has Git, OpenSSL and GitHub CLI installed:
+On Android, the GitHub CLI is available in Termux. Install the required tools and authenticate:
 
 ```bash
+pkg update
+pkg install git openssl gh
 gh auth login
+```
+
+Then clone the repository and run its setup script:
+
+```bash
 git clone https://github.com/anasgdxj/mobile-agent-testers.git
 cd mobile-agent-testers
 bash setup.sh
