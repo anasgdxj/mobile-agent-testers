@@ -10,7 +10,7 @@ On Android, the GitHub CLI is available in Termux. Install the required tools an
 
 ```bash
 pkg update
-pkg install git openssl gh
+pkg install git openssl gh curl
 gh auth login
 ```
 
@@ -31,7 +31,17 @@ The setup script:
 
 The current repo still has the public template key, so the workflow correctly stops before building until this setup is complete.
 
-## 2. Run the 1.9.0 test
+## 2. Start the exact QA run from Termux
+
+After setup completes, from the cloned repository run:
+
+\`\`\`bash
+bash run-athkar-qa.sh
+\`\`\`
+
+The script checks that the private report key has been replaced, verifies the required repository secrets exist, downloads the published APK during the workflow build, and dispatches the three Android personas with screen recording enabled. It does not need a source-repository token.
+
+## 3. Run the 1.9.0 test manually
 
 Open the [Agent testers workflow](https://github.com/anasgdxj/mobile-agent-testers/actions/workflows/agent-testers.yml), click **Run workflow**, and use:
 
@@ -57,11 +67,11 @@ The three Android personas are:
 
 The run should report which styles were actually reached. Untested styles must remain “not reached”, not be marked as passed.
 
-## 3. What this emulator run can prove
+## 4. What this emulator run can prove
 
 It can inspect screens, taps, layout, Arabic rendering, navigation and the overlay where Android emulator permission support permits. It cannot certify Samsung firmware battery policies, physical-device touch behavior, actual push delivery to a closed app, or OEM-specific overlay behavior.
 
-## 4. Collect reports
+## 5. Collect reports
 
 After the run finishes, use the run ID:
 
